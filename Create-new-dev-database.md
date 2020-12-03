@@ -6,6 +6,13 @@
 # Create database snapshot image
 Useful to store a snapshot of the dev database for a developer to pull from Docker Hub.
 This example uses a database snapshot after migration 0004.
+## Copy Postgres data to /postgres folder
+Only necessary if the data folder is the default `var/lib/postgresql/data` and not `/postgres`.
+This is only necessary if the base image is `postgres` and not `johnnyoshika/postgres_webhook_buddy`.
+* `docker exec -it postgres_webhook_buddy bash`
+* `mkdir /postgres`
+* `cp -r /var/lib/postgresql/data/* /postgres`
+## Create image
 * `docker commit --author 'Johnny Oshika' --message 'postgres image with webhook_buddy database at migration 00004' postgres_webhook_buddy johnnyoshika/postgres_webhook_buddy:migration00004`
 * `docker push johnnyoshika/postgres_webhook_buddy:migration00004`
 
