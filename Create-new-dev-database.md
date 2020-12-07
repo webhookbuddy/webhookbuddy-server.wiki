@@ -4,6 +4,8 @@
 * attach and use psql: `docker exec -it postgres_webhook_buddy psql -h localhost -U postgres -d webhook_buddy`
 
 # Create database snapshot image
+_Important: replace real email addresses in webhooks with fake ones (e.g. using webhook-buddy-faker-data repo) before publicly exposing database._
+
 Useful to store a snapshot of the dev database for a developer to pull from Docker Hub.
 This example uses a database snapshot after migration 0004.
 ## Copy Postgres data to /postgres folder
